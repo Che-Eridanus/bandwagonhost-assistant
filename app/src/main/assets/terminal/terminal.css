@@ -1,0 +1,70 @@
+:root {
+    color-scheme: dark;
+    --background: #141517;
+    --ink: #f3efe8;
+    --accent: #ffbe72;
+    --line: #63605a;
+    --button: #1e2022;
+    --selection: #583b1d;
+    background: var(--background);
+    color: var(--ink);
+    font: 14px system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --background: #edf3f9;
+    --ink: #162c44;
+    --accent: #2258c7;
+    --line: #8095af;
+    --button: #ffffff;
+    --selection: #dce8fb;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+#terminal {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 10px;
+}
+
+#terminal-keys {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    flex: 0 0 auto;
+    padding: 6px 8px;
+    border-top: 1px solid var(--line);
+}
+
+button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--button);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+button:active {
+    background: var(--selection);
+}

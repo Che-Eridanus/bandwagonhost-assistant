@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ssh_invalid_details">请输入 SSH 地址、用户名和有效端口。</string>
+    <string name="ssh_missing_credentials">请输入 SSH 密码，或选择私钥文件。</string>
+    <string name="ssh_connecting">正在连接 SSH…</string>
+    <string name="ssh_remember_password">记住 SSH 密码</string>
+    <string name="ssh_saved_password">已保存，留空使用</string>
+    <string name="ssh_password_unavailable">无法读取已保存的 SSH 密码，请重新输入。</string>
+    <string name="ssh_password_forgotten">已删除保存的密码。</string>
+</resources>

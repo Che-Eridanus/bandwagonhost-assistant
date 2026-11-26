@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+*.jks
+*.keystore
+/outputs/
+/work/
+*.p12
+*.dpapi
+*.lineage
+*.pem

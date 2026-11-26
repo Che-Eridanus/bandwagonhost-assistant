@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:">
+    <title>SSH 终端</title>
+    <link rel="stylesheet" href="xterm.css">
+    <link rel="stylesheet" href="terminal.css">
+    <script src="xterm.js" defer></script>
+    <script src="addon-fit.js" defer></script>
+    <script src="terminal.js" defer></script>
+</head>
+<body>
+    <main id="terminal" aria-label="SSH 终端输出"></main>
+    <footer id="terminal-keys" aria-label="终端快捷键">
+        <button type="button" id="keyboard">键盘</button>
+        <button type="button" data-key="escape">Esc</button>
+        <button type="button" data-key="tab">Tab</button>
+        <button type="button" data-key="interrupt">Ctrl+C</button>
+        <button type="button" data-key="eof">Ctrl+D</button>
+        <button type="button" data-key="up" aria-label="上方向键">↑</button>
+        <button type="button" data-key="down" aria-label="下方向键">↓</button>
+        <button type="button" data-key="left" aria-label="左方向键">←</button>
+        <button type="button" data-key="right" aria-label="右方向键">→</button>
+    </footer>
+</body>
+</html>
