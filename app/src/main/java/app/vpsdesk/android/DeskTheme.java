@@ -2,6 +2,7 @@ package app.vpsdesk.android;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
@@ -9,13 +10,10 @@ import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 
 enum DeskTheme {
-    LIGHT(R.style.AppTheme, 0xffedf3f9, 0xffffffff, 0xff162c44, 0xff50657c,
-            0xffd5e0ed, 0xff2258c7, 0xffffffff, 0xffdce8fb, 0xffa12723, 0xff8095af, 0x302258c7),
-    DARK(R.style.AppThemeDark, 0xff141517, 0xff1e2022, 0xfff3efe8, 0xffb8b3aa,
-            0xff3e4043, 0xffffbe72, 0xff26180a, 0xff37291b, 0xffffb4aa, 0xff777878, 0x30b7773a);
-
-    private static final String PREFERENCES = "appearance";
-    private static final String DARK_MODE = "dark";
+    LIGHT(R.style.AppTheme, 0xfff4f6fb, 0xffffffff, 0xff141824, 0xff626b80,
+            0x180f172a, 0xff364fc7, 0xffffffff, 0xffe0e7ff, 0xffd1242f, 0xff8095af, 0x26364fc7),
+    DARK(R.style.AppThemeDark, 0xff0e1015, 0xff171a22, 0xffeef0f7, 0xff949db3,
+            0x18ffffff, 0xffa5b4fc, 0xff0a1024, 0xff1e2a5e, 0xfffca5a5, 0xff777878, 0x33a5b4fc);
 
     final int style, background, surface, ink, muted, line, accent, onAccent, tint, danger, fieldOutline, ripple;
 
@@ -36,22 +34,21 @@ enum DeskTheme {
     }
 
     static DeskTheme load(Context context) {
-        return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-                .getBoolean(DARK_MODE, false) ? DARK : LIGHT;
+        return ThemeTokens.isDarkForMode(context, ThemeTokens.loadMode(context)) ? DARK : LIGHT;
     }
 
     void save(Context context) {
-        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-                .edit().putBoolean(DARK_MODE, this == DARK).apply();
+        ThemeTokens.saveMode(context, this == DARK ? 2 : 1);
     }
 
     static void installContent(Activity activity, View content) {
-        if (Build.VERSION.SDK_INT < 35) {
+        if (Build.VERSION.SDK_INT < 30) {
             activity.setContentView(content);
             return;
         }
+        DeskTheme current = load(activity);
         FrameLayout frame = new FrameLayout(activity);
-        frame.setBackgroundColor(DARK.background);
+        frame.setBackgroundColor(current.background);
         FrameLayout.LayoutParams layout = new FrameLayout.LayoutParams(-1, -1);
         frame.addView(content, layout);
         frame.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -67,18 +64,22 @@ enum DeskTheme {
 
     @SuppressWarnings("deprecation")
     void colorSystemBars(Activity activity) {
-        activity.getWindow().setStatusBarColor(background);
-        boolean edgeToEdge = Build.VERSION.SDK_INT >= 35;
-        activity.getWindow().setNavigationBarColor(edgeToEdge ? DARK.background : background);
         if (Build.VERSION.SDK_INT >= 30) {
+            activity.getWindow().setDecorFitsSystemWindows(false);
+            activity.getWindow().setStatusBarColor(Color.TRANSPARENT);
+            activity.getWindow().setNavigationBarColor(Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= 29) {
+                activity.getWindow().setNavigationBarContrastEnforced(false);
+            }
             WindowInsetsController bars = activity.getWindow().getInsetsController();
             if (bars != null) {
                 int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                         | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                int lightAppearance = edgeToEdge ? WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : mask;
-                bars.setSystemBarsAppearance(this == LIGHT ? lightAppearance : 0, mask);
+                bars.setSystemBarsAppearance(this == LIGHT ? mask : 0, mask);
             }
         } else {
+            activity.getWindow().setStatusBarColor(background);
+            activity.getWindow().setNavigationBarColor(background);
             View decor = activity.getWindow().getDecorView();
             int mask = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
             int flags = decor.getSystemUiVisibility();

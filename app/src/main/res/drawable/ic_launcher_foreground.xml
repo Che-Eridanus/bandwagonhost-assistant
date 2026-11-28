@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft depth shadows under the two floating server blades -->
+    <path
+        android:pathData="M31,36.5 H77 A6.5,6.5 0 0,1 83.5,43 V49.5 A6.5,6.5 0 0,1 77,56 H31 A6.5,6.5 0 0,1 24.5,49.5 V43 A6.5,6.5 0 0,1 31,36.5 Z"
+        android:fillColor="#260A1238" />
+    <path
+        android:pathData="M31,59.5 H77 A6.5,6.5 0 0,1 83.5,66 V72.5 A6.5,6.5 0 0,1 77,79 H31 A6.5,6.5 0 0,1 24.5,72.5 V66 A6.5,6.5 0 0,1 31,59.5 Z"
+        android:fillColor="#260A1238" />
+
+    <!-- Upper Server Blade (crisp white, primary node) -->
+    <path
+        android:pathData="M31,34 H77 A6.5,6.5 0 0,1 83.5,40.5 V47 A6.5,6.5 0 0,1 77,53.5 H31 A6.5,6.5 0 0,1 24.5,47 V40.5 A6.5,6.5 0 0,1 31,34 Z"
+        android:fillColor="#FFFFFFFF" />
+    <!-- Emerald live online LED + soft glow ring -->
+    <path
+        android:pathData="M35.5,43.75 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0"
+        android:fillColor="#2E10B981" />
+    <path
+        android:pathData="M35.5,43.75 m-3.1,0 a3.1,3.1 0 1,0 6.2,0 a3.1,3.1 0 1,0 -6.2,0"
+        android:fillColor="#FF10B981" />
+    <!-- Bandwidth / status telemetry bars on upper blade -->
+    <path
+        android:pathData="M48,41.75 H73.5 A2,2 0 0,1 75.5,43.75 A2,2 0 0,1 73.5,45.75 H48 A2,2 0 0,1 46,43.75 A2,2 0 0,1 48,41.75 Z"
+        android:fillColor="#FFDCE4FF" />
+    <path
+        android:pathData="M48,41.75 H62.5 A2,2 0 0,1 64.5,43.75 A2,2 0 0,1 62.5,45.75 H48 A2,2 0 0,1 46,43.75 A2,2 0 0,1 48,41.75 Z"
+        android:fillColor="#FF4263EB" />
+
+    <!-- Lower Server / Terminal Blade (frosted soft indigo-white) -->
+    <path
+        android:pathData="M31,57 H77 A6.5,6.5 0 0,1 83.5,63.5 V70 A6.5,6.5 0 0,1 77,76.5 H31 A6.5,6.5 0 0,1 24.5,70 V63.5 A6.5,6.5 0 0,1 31,57 Z"
+        android:fillColor="#EBF0F5FF" />
+    <!-- Crisp SSH terminal prompt (>_ ) accent -->
+    <path
+        android:pathData="M33,63.2 L37.2,66.75 L33,70.3"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF364FC7"
+        android:strokeWidth="2.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M41.5,70.2 H47.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF364FC7"
+        android:strokeWidth="2.7"
+        android:strokeLineCap="round" />
+    <!-- Mini activity pulse sparkline on right side of lower blade -->
+    <path
+        android:pathData="M55,68.8 L59.5,68.8 L62.2,63.5 L65.5,70.5 L68.8,65.2 L71.5,68.8 L75,68.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FF10B981"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
